@@ -1,0 +1,339 @@
+{
+  "responses_per_arm": {
+    "martineau": 60,
+    "twain": 60,
+    "uniform": 60,
+    "martineau_shuffled": 60,
+    "twain_shuffled": 60
+  },
+  "seed": 59503,
+  "permutations": 200,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "measurements": {
+    "floor_identical_prompt": {
+      "n": 60,
+      "correct": 26,
+      "accuracy": 0.43333333333333335,
+      "per_question": {
+        "0": {
+          "n": 10,
+          "correct": 5,
+          "accuracy": 0.5
+        },
+        "1": {
+          "n": 10,
+          "correct": 4,
+          "accuracy": 0.4
+        },
+        "2": {
+          "n": 10,
+          "correct": 4,
+          "accuracy": 0.4
+        },
+        "3": {
+          "n": 10,
+          "correct": 5,
+          "accuracy": 0.5
+        },
+        "4": {
+          "n": 10,
+          "correct": 3,
+          "accuracy": 0.3
+        },
+        "5": {
+          "n": 10,
+          "correct": 5,
+          "accuracy": 0.5
+        }
+      },
+      "threshold": 0.6,
+      "direction": "lower is better",
+      "verdict": "PASS"
+    },
+    "headline_twain_vs_martineau": {
+      "n": 120,
+      "correct": 107,
+      "accuracy": 0.8916666666666667,
+      "per_question": {
+        "0": {
+          "n": 20,
+          "correct": 18,
+          "accuracy": 0.9
+        },
+        "1": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 20,
+          "correct": 18,
+          "accuracy": 0.9
+        },
+        "3": {
+          "n": 20,
+          "correct": 16,
+          "accuracy": 0.8
+        },
+        "4": {
+          "n": 20,
+          "correct": 15,
+          "accuracy": 0.75
+        },
+        "5": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0
+        }
+      },
+      "binomial_p": 7.479364209831587e-20,
+      "threshold": 0.7,
+      "direction": "higher is better",
+      "verdict": "PASS"
+    },
+    "permutation_null": {
+      "draws": 200,
+      "mean": 0.5013749999999999,
+      "sd": 0.05523169317118167,
+      "p95": 0.5837499999999999,
+      "max": 0.6166666666666667,
+      "empirical_p_of_headline": 0.004975124378109453,
+      "verdict": "PASS"
+    },
+    "shuffled_channels": {
+      "n": 120,
+      "correct": 99,
+      "accuracy": 0.825,
+      "per_question": {
+        "0": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 20,
+          "correct": 17,
+          "accuracy": 0.85
+        },
+        "2": {
+          "n": 20,
+          "correct": 16,
+          "accuracy": 0.8
+        },
+        "3": {
+          "n": 20,
+          "correct": 20,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 20,
+          "correct": 15,
+          "accuracy": 0.75
+        },
+        "5": {
+          "n": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        }
+      },
+      "binomial_p": 1.3308917480264674e-13,
+      "cost_of_destroying_topology": 0.06666666666666676
+    },
+    "length_baselines": {
+      "headline": {
+        "word_count_only": 0.525,
+        "three_shape_features": 0.5416666666666666
+      },
+      "shuffled": {
+        "word_count_only": 0.525,
+        "three_shape_features": 0.5916666666666667
+      }
+    },
+    "each_arm_vs_uniform": {
+      "twain_vs_uniform": {
+        "n": 120,
+        "correct": 103,
+        "accuracy": 0.8583333333333333,
+        "per_question": {
+          "0": {
+            "n": 20,
+            "correct": 17,
+            "accuracy": 0.85
+          },
+          "1": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0
+          },
+          "2": {
+            "n": 20,
+            "correct": 14,
+            "accuracy": 0.7
+          },
+          "3": {
+            "n": 20,
+            "correct": 14,
+            "accuracy": 0.7
+          },
+          "4": {
+            "n": 20,
+            "correct": 20,
+            "accuracy": 1.0
+          },
+          "5": {
+            "n": 20,
+            "correct": 18,
+            "accuracy": 0.9
+          }
+        },
+        "binomial_p": 1.703695716481877e-16
+      },
+      "martineau_vs_uniform": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 0.6916666666666667,
+        "per_question": {
+          "0": {
+            "n": 20,
+            "correct": 10,
+            "accuracy": 0.5
+          },
+          "1": {
+            "n": 20,
+            "correct": 12,
+            "accuracy": 0.6
+          },
+          "2": {
+            "n": 20,
+            "correct": 13,
+            "accuracy": 0.65
+          },
+          "3": {
+            "n": 20,
+            "correct": 16,
+            "accuracy": 0.8
+          },
+          "4": {
+            "n": 20,
+            "correct": 18,
+            "accuracy": 0.9
+          },
+          "5": {
+            "n": 20,
+            "correct": 14,
+            "accuracy": 0.7
+          }
+        },
+        "binomial_p": 1.6215797227092708e-05
+      },
+      "twain_shuffled_vs_uniform": {
+        "n": 120,
+        "correct": 95,
+        "accuracy": 0.7916666666666666,
+        "per_question": {
+          "0": {
+            "n": 20,
+            "correct": 10,
+            "accuracy": 0.5
+          },
+          "1": {
+            "n": 20,
+            "correct": 17,
+            "accuracy": 0.85
+          },
+          "2": {
+            "n": 20,
+            "correct": 19,
+            "accuracy": 0.95
+          },
+          "3": {
+            "n": 20,
+            "correct": 18,
+            "accuracy": 0.9
+          },
+          "4": {
+            "n": 20,
+            "correct": 15,
+            "accuracy": 0.75
+          },
+          "5": {
+            "n": 20,
+            "correct": 16,
+            "accuracy": 0.8
+          }
+        },
+        "binomial_p": 4.221979097413655e-11
+      },
+      "martineau_shuffled_vs_uniform": {
+        "n": 120,
+        "correct": 89,
+        "accuracy": 0.7416666666666667,
+        "per_question": {
+          "0": {
+            "n": 20,
+            "correct": 11,
+            "accuracy": 0.55
+          },
+          "1": {
+            "n": 20,
+            "correct": 16,
+            "accuracy": 0.8
+          },
+          "2": {
+            "n": 20,
+            "correct": 15,
+            "accuracy": 0.75
+          },
+          "3": {
+            "n": 20,
+            "correct": 19,
+            "accuracy": 0.95
+          },
+          "4": {
+            "n": 20,
+            "correct": 15,
+            "accuracy": 0.75
+          },
+          "5": {
+            "n": 20,
+            "correct": 13,
+            "accuracy": 0.65
+          }
+        },
+        "binomial_p": 5.5938609327168904e-08
+      }
+    }
+  },
+  "words_per_arm": {
+    "martineau": {
+      "n": 60,
+      "mean_words": 65.98333333333333,
+      "sd": 17.20609549613805
+    },
+    "twain": {
+      "n": 60,
+      "mean_words": 63.983333333333334,
+      "sd": 15.806635385882164
+    },
+    "uniform": {
+      "n": 60,
+      "mean_words": 55.31666666666667,
+      "sd": 24.10635577786259
+    },
+    "martineau_shuffled": {
+      "n": 60,
+      "mean_words": 64.71666666666667,
+      "sd": 15.540368578497601
+    },
+    "twain_shuffled": {
+      "n": 60,
+      "mean_words": 67.95,
+      "sd": 14.460780292455405
+    }
+  },
+  "tokens": {
+    "input": 183230,
+    "output": 23434,
+    "calls": 300
+  }
+}

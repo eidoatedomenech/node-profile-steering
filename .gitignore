@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# A fresh run writes here; the committed runs live in results/run1 and results/run2.
+results/new/

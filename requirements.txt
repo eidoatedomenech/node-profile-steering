@@ -1,0 +1,7 @@
+# Pinned to what the measured run used. The judge was TRAINED with scikit-learn
+# 1.9.0: loading it under a different minor version raises InconsistentVersionWarning
+# and is not guaranteed to give the same probabilities.
+numpy==2.*
+scikit-learn==1.9.0
+sentence-transformers==5.*
+pytest==9.*
