@@ -56,6 +56,11 @@ question it has never seen.
 The profile shape carries the signal. Twain's is high and flat — mean 0.85, six of eight
 channels wide open. Martineau's falls away steeply — mean 0.55, two open, four faint.
 
+![Node graphs for Twain and Martineau](results/run1/brains.png)
+
+Width and darkness are conductance; the number on each channel is what went into the
+prompt. Drawn from `results/run1/gate.json` by `make figure`.
+
 ---
 
 ## Run it

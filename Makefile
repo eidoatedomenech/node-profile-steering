@@ -4,11 +4,12 @@
 #   make test      verify this repo still reproduces the committed run
 #   make all       profiles -> gate -> generate -> analyse
 #   make prompts   print the five system prompts, call nothing
+#   make figure    redraw the node graphs from a gate.json
 
 PY ?= python
 OUT ?= results/new
 
-.PHONY: all test profiles gate generate analyse clean
+.PHONY: all test profiles gate generate analyse figure clean
 
 all: analyse
 
@@ -29,6 +30,9 @@ generate: gate
 
 analyse: generate
 	$(PY) src/analyse.py --responses $(OUT)/responses.jsonl --out $(OUT)/analysis.json
+
+figure:
+	$(PY) src/figure.py --gate results/run1/gate.json --out results/run1/brains.png
 
 # See the five system prompts without calling anything.
 prompts: gate

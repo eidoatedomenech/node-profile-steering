@@ -4,3 +4,4 @@ numpy==2.*
 scikit-learn==1.9.0
 sentence-transformers==5.*
 pytest==9.*
+matplotlib==3.*   # only for src/figure.py
