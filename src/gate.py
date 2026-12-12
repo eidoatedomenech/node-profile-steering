@@ -1,11 +1,11 @@
-"""Step 2 — the gate that decides whether it is worth spending money.
+"""Step 2 — does the instrument separate the two authors at all?
 
 Two authors must sit further apart than two halves of one corpus:
 
     ratio = MAE(twain, martineau) / worst MAE(odd half, even half of one author)
 
 Threshold 3.0, fixed before the first run. Exit code 2 below it, so `make` stops
-before a single API call.
+before anything is generated.
 """
 
 from __future__ import annotations

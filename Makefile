@@ -1,7 +1,7 @@
 # One experiment, four steps. `make all` runs them in order and stops if the gate
-# fails. Only `generate` costs anything (~0.90 USD of Anthropic API).
+# fails. `generate` is the only step that calls the API.
 #
-#   make test      verify this repo still reproduces the committed run  (free)
+#   make test      verify this repo still reproduces the committed run
 #   make all       profiles -> gate -> generate -> analyse
 #   make prompts   print the five system prompts, call nothing
 

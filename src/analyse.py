@@ -193,7 +193,7 @@ def main() -> int:
               f"p={r['binomial_p']:.3g}")
     report["measurements"]["each_arm_vs_uniform"] = informative
 
-    # word counts per arm, and what the run cost
+    # word counts per arm, and the run's token usage
     words = {}
     for arm in counts:
         w = [len(re.findall(r"\w+", r["text"])) for r in rows if r["arm"] == arm]

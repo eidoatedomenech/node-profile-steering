@@ -17,7 +17,7 @@ A blind classifier then reads only the generated text and says which profile wro
 | word count alone | 0.5250 | 0.5333 |
 
 Chance is 0.50. Validation is leave-one-question-out: the classifier is scored on a
-question it has never seen. 1.80 USD and four minutes for both runs.
+question it has never seen.
 
 ---
 
@@ -32,7 +32,7 @@ question it has never seen. 1.80 USD and four minutes for both runs.
 **2. The gate** — `src/gate.py`
 - Two authors must sit further apart than two halves of one corpus
 - Measured 13.21× against a threshold of 3.0
-- Exits non-zero below it, so no money is spent on a blunt instrument
+- Exits non-zero below it, so nothing is generated through a blunt instrument
 
 **3. Generation** — `src/generate.py`
 - Five arms: `twain`, `martineau`, `twain_shuffled`, `martineau_shuffled`, `uniform`
@@ -62,9 +62,9 @@ channels wide open. Martineau's falls away steeply — mean 0.55, two open, four
 
 ```bash
 pip install -r requirements.txt
-make test                       # free; no API calls
+make test                       # no API calls
 export ANTHROPIC_API_KEY=sk-ant-...
-make all                        # profiles → gate → generate → analyse, ~0.90 USD
+make all                        # profiles → gate → generate → analyse
 ```
 
 Output lands in `results/new/`. The two measured runs stay in `results/run1/` and
