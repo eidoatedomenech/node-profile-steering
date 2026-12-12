@@ -1,28 +1,17 @@
-"""Step 1 — turn each author's testimony into eight numbers.
+"""Step 1 — testimony to eight numbers.
 
-corpus text  ->  sentences  ->  judge  ->  6 junction activations  ->  8 channel values
+corpus text -> sentences -> judge -> six node activations -> eight channel values
 
-The judge (`models/node_judge.joblib`) is a multinomial logistic regression over
-all-MiniLM-L6-v2 sentence embeddings (384 dims), held-out accuracy 0.8954 against a
-0.4067 majority baseline. It classifies one sentence into one of five junctions and
-never sees the profile it is contributing to.
+The judge is a multinomial logistic regression over all-MiniLM-L6-v2 sentence
+embeddings, held-out accuracy 0.8954 against a 0.4067 majority baseline. It assigns
+one sentence to one node and never sees the profile it contributes to.
 
-Two things worth knowing before you trust the output:
+It has no Memory class, so N1 is fixed at 0.20 for every author. Five probabilities
+summing to 1 have a mean of exactly 1/5 for any text, so as the same constant in
+both arms it cannot carry a difference between them.
 
-* The judge has no Memory class, so N1 is fixed at 0.20 for every author. That is
-  not a filler value: the five probabilities sum to 1, so their mean is exactly 1/5
-  for any text whatsoever. Being the same constant in both authors, N1 cannot
-  manufacture a difference between them — it only enters as a common factor in the
-  two channels that touch it (T1 and T5), which still vary through their other end.
-
-* An earlier lexicon-based extractor was used for this and is disabled upstream on
-  purpose: it ranked Self > ... > Body given random input and no text at all, which
-  is why an August 2026 run found all four authors had the same profile. If you
-  resurrect anything from the original pipeline, do not resurrect that.
-
-Run with `--halves` to also profile two interleaved halves of each corpus. Odd and
-even sentences both cover the whole book, so the distance between them measures the
-instrument's own noise rather than a change of subject. `gate.py` needs it.
+`--halves` also profiles odd and even sentences. Both halves cover the whole book,
+so the distance between them measures the instrument's noise. `gate.py` needs it.
 """
 
 from __future__ import annotations
@@ -77,11 +66,8 @@ _EXCERPT_MARK = re.compile(r"^\s*(?:#|//)\s*(?:excerpt|note|source|citation)\b.*
 def clean_text(raw: str) -> str:
     """Strip Gutenberg wrappers, comment lines, chapter headings, hard wraps.
 
-    Ported byte-faithfully from the original engine (`saltbrains/corpus.py`,
-    `clean_text`). Do not "improve" it: `tests/test_reproduces_measured_run.py`
-    checks that it still yields 561 and 1494 sentences and the exact conductance
-    values the measured run used. A gentler cleaner gave 582 sentences for Twain and
-    a different profile, which would silently stop reproducing the committed run.
+    Frozen: the tests pin the sentence counts and conductance values this produces.
+    A gentler cleaner changes both.
     """
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
 

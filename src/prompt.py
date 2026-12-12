@@ -1,19 +1,14 @@
-"""The system prompt. This is the experiment's independent variable.
+"""The system prompt: the experiment's independent variable.
 
-Everything here is copied verbatim from the original engine
-(`saltbrains/voice.py` + `saltbrains/topology.py`, July-August 2026) so that this
-repository is self-contained: no 50 MB of unrelated pipeline to clone. The copy is
-not trusted on my word — `tests/test_prompt.py` rebuilds the five prompts and
-compares them byte for byte against the ones the measured run actually sent, which
-are committed under `results/prompts/`.
+Two parts, and nothing else:
 
-The prompt has exactly two parts:
+1. CONSTITUTION — byte-identical in every arm.
+2. The conductance block — eight numbers under neutral node labels.
 
-1. CONSTITUTION — identical in every arm, every run, down to the byte.
-2. The conductance block — eight numbers under neutral junction labels.
+No author name, no biography, no quotation, no retrieval. If the output changes,
+only the eight numbers can have changed it.
 
-Nothing else. No author name, no biography, no quotation, no retrieval. That is the
-whole point: if the output changes, only the eight numbers can have changed it.
+The tests check these prompts byte for byte against the ones the measured run sent.
 """
 
 from __future__ import annotations
@@ -41,9 +36,8 @@ TUBES: tuple[tuple[str, str, str], ...] = (
 TUBE_IDS: tuple[str, ...] = tuple(t[0] for t in TUBES)
 N_TUBES = len(TUBES)
 
-# Concrete experiential clusters instead of bare abstract labels. Without a legend
-# the model would have to guess that N3 means the body, and the experiment would be
-# testing reading comprehension rather than whether the numbers matter.
+# Concrete clusters rather than bare labels, so the model is not guessing what N3
+# means. Without a legend this would test reading comprehension.
 NODE_EXEMPLARS: dict[str, tuple[str, str]] = {
     "N1": ("remembering",
            "the way it used to be · a face I can't place · the last time before "
@@ -99,11 +93,10 @@ def band(value: float) -> str:
 
 
 def conductance_block(conductance) -> str:
-    """The eight values, sorted high to low, with their junction pair.
+    """The eight values, sorted high to low, beside their node pair.
 
-    Sorted descending — which is why the shuffled control works the way it does:
-    permuting which channel holds which value leaves this column of numbers
-    IDENTICAL and changes only the junction labels beside them. See the README.
+    Sorted descending, so permuting the channels leaves this column of numbers
+    identical and changes only the labels. That is what the shuffled arms test.
     """
     pairs = sorted(zip(TUBES, conductance), key=lambda p: -p[1])
     lines = [f"  {v:.2f}  [{band(v)}]  {t[1]}-{t[2]}" for t, v in pairs]
@@ -122,10 +115,8 @@ def build_system_prompt(conductance) -> str:
             + "\n\n" + conductance_block(conductance))
 
 
-# The six questions. Deliberately affect-neutral and about an ordinary room, so a
-# difference in the answers cannot come from the question being emotive. Frozen
-# before the run; a seventh question was dropped beforehand because 93% of its
-# samples landed in one node.
+# Six affect-neutral questions about an ordinary room, so a difference in the
+# answers cannot come from the question being emotive. Frozen before the run.
 QUESTIONS: tuple[str, ...] = (
     "Describe where you are and what you notice.",
     "What did you do this morning?",

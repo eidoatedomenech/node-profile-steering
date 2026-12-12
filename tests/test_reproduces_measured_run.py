@@ -1,18 +1,8 @@
-"""Does this repository still reproduce the run it reports?
+"""Does this repository still reproduce the run it reports? No API calls.
 
-These tests cost nothing — no API calls — and they are the reason you can trust the
-numbers in the README. Run them with `make test`.
-
-Three things are checked:
-
-1. The system prompt this code builds is BYTE-IDENTICAL to the one the measured run
-   actually sent. `src/prompt.py` is a hand copy from a larger engine, so this is
-   not a formality.
-2. The profile extraction still yields the exact sentence counts and conductance
-   values the run used. It is deterministic, so any drift means a dependency or the
-   text cleaner changed underneath.
-3. The committed responses are well formed: five arms, six questions, ten samples,
-   no empty text.
+1. The prompts this code builds are byte-identical to the ones the run sent.
+2. Profile extraction still gives the same sentence counts and conductance values.
+3. The committed responses and analyses say what the README says.
 """
 
 from __future__ import annotations
@@ -30,7 +20,7 @@ from prompt import N_TUBES, QUESTIONS, build_system_prompt  # noqa: E402
 
 ARMS = ("twain", "martineau", "twain_shuffled", "martineau_shuffled", "uniform")
 
-# What the measured run produced. Changing these is changing the claim.
+# Pinned from the measured run.
 MEASURED = {
     "twain": {
         "sentences": 561,
@@ -63,8 +53,7 @@ def test_system_prompts_are_byte_identical_to_the_measured_run():
     for name, conductance in arms.items():
         sent = (ROOT / f"results/prompts/system_{name}.txt").read_text(encoding="utf-8")
         assert build_system_prompt(conductance) == sent, (
-            f"the prompt this code builds for '{name}' is no longer the prompt the "
-            f"measured run sent; src/prompt.py has drifted")
+            f"prompt drift in '{name}'")
 
 
 def test_prompt_carries_no_author_name_or_biography():
@@ -91,8 +80,7 @@ def test_profile_extraction_still_matches(author):
     paths = {"twain": "data/twain_death_of_jean.txt",
              "martineau": "data/martineau_sick_room.txt"}
     sentences = read_sentences(ROOT / paths[author])
-    assert len(sentences) == MEASURED[author]["sentences"], (
-        "sentence count drifted: the text cleaner or the corpus changed")
+    assert len(sentences) == MEASURED[author]["sentences"]
     values = profile(sentences)["conductance"]
     assert values == pytest.approx(MEASURED[author]["conductance"], abs=1e-9)
 
@@ -133,5 +121,4 @@ def test_committed_analysis_says_what_the_readme_says(run, headline, floor, shuf
     assert m["headline_twain_vs_martineau"]["binomial_p"] < 0.05
     assert m["permutation_null"]["verdict"] == "PASS"
     assert m["shuffled_channels"]["accuracy"] == pytest.approx(shuffled)
-    # the negative finding the README leads with: topology is worth very little
     assert m["shuffled_channels"]["cost_of_destroying_topology"] < 0.10

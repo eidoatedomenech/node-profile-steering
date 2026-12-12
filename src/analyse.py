@@ -1,26 +1,21 @@
-"""Step 4 — can a blind classifier tell the arms apart, on a question it never saw?
+"""Step 4 — can a blind classifier tell the arms apart on an unseen question?
 
-The classifier sees only the generated text. Not the arm name, not the eight
-numbers, not the author. Texts are embedded with all-MiniLM-L6-v2 and a logistic
-regression is fitted.
+The classifier sees only the generated text: not the arm, not the eight numbers, not
+the author. Texts are embedded with all-MiniLM-L6-v2 and a logistic regression fitted.
 
-Validation is LEAVE ONE QUESTION OUT: train on five questions, test on the sixth,
-rotate. So the reported accuracy is accuracy on a question the classifier has never
-seen — which is the strict form of "regardless of what the room contains".
+Validation is leave-one-question-out — train on five questions, test on the sixth,
+rotate — so the reported accuracy is accuracy on a question never seen.
 
-What gets measured, and why each one is here:
+Measured in the same run:
 
-  floor        uniform arm split by sample parity. Both halves come from a
-               byte-identical prompt, so anything above chance here means the
-               procedure invents signal. If the floor fails, the headline is void.
-  headline     twain vs martineau. Threshold 0.70 and a one-sided binomial test.
-  permutation  labels shuffled within each question, 200 draws, same n as the
-               headline. Gives the null at the exact sample size.
-  shuffled     twain_shuffled vs martineau_shuffled. No threshold — reported.
-               If this is close to the headline, what steers is the SHAPE of the
-               profile, not which channel holds which value. (It is close.)
-  length       the obvious attack: maybe the classifier is only counting words.
-               Fitted on word count alone, and on three shape features.
+  floor        the uniform arm split by sample parity. Both halves come from a
+               byte-identical prompt, so anything above chance means the procedure
+               invents signal.
+  headline     twain vs martineau, threshold 0.70 and a one-sided binomial test.
+  permutation  labels shuffled within each question, 200 draws, same n.
+  shuffled     twain_shuffled vs martineau_shuffled: what the channel assignment is
+               worth.
+  length       fitted on word count alone, and on three shape features.
 """
 
 from __future__ import annotations

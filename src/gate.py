@@ -1,15 +1,11 @@
 """Step 2 — the gate that decides whether it is worth spending money.
 
-Before generating a single response, the two profiles must be further apart from
-each other than two halves of the SAME corpus are from each other. If they are not,
-the experiment is not run: it would answer "the two authors are indistinguishable"
-because of a blunt instrument rather than because of the world. That exact failure
-happened in an earlier run of this project, where all four authors came out with the
-same profile and nobody had a gate to catch it.
+Two authors must sit further apart than two halves of one corpus:
 
     ratio = MAE(twain, martineau) / worst MAE(odd half, even half of one author)
 
-Threshold 3.0, fixed before the first run. Exit code 2 if it fails, so `make` stops.
+Threshold 3.0, fixed before the first run. Exit code 2 below it, so `make` stops
+before a single API call.
 """
 
 from __future__ import annotations

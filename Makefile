@@ -1,12 +1,9 @@
-# One experiment, four steps. `make all` runs them in order and stops if the
-# money gate fails. Only step 3 costs anything (~0.90 USD of Anthropic API).
+# One experiment, four steps. `make all` runs them in order and stops if the gate
+# fails. Only `generate` costs anything (~0.90 USD of Anthropic API).
 #
-#   make test     verify this repo still reproduces the committed run   (free)
-#   make profiles corpus -> eight numbers per author                     (free, CPU)
-#   make gate     refuse to spend money if the profiles do not separate  (free, CPU)
-#   make generate 300 responses, five arms                              (~0.90 USD)
-#   make analyse  blind classifier, leave one question out               (free, CPU)
-#   make all      profiles -> gate -> generate -> analyse
+#   make test      verify this repo still reproduces the committed run  (free)
+#   make all       profiles -> gate -> generate -> analyse
+#   make prompts   print the five system prompts, call nothing
 
 PY ?= python
 OUT ?= results/new

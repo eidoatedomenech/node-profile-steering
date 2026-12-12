@@ -1,31 +1,18 @@
-# The two testimonies
+# Sources
 
-Both are public domain, both from Project Gutenberg, both first-person prose by the
-author about their own experience. They are the files the measured run used; their
-sha256 is recorded in `results/run1/profiles.json`.
+Both texts are public domain, from Project Gutenberg, and are first-person prose by the
+author about their own experience. Project Gutenberg's header, footer and licence are
+left in the files and stripped at read time by `clean_text()` in `src/profiles.py`.
 
-| file | work | author | PG | words |
-|---|---|---|---|---|
-| `twain_death_of_jean.txt` | *The Death of Jean* (1909) and the surrounding letters | Mark Twain | [3198](https://www.gutenberg.org/cache/epub/3198/pg3198.txt) | ~11,000 |
-| `martineau_sick_room.txt` | *Life in the Sick-Room: Essays by an Invalid*, 2nd ed. (1844) | Harriet Martineau | [74254](https://www.gutenberg.org/cache/epub/74254/pg74254.txt) | ~40,000 |
+| file | work | author | PG |
+|---|---|---|---|
+| `twain_death_of_jean.txt` | *Mark Twain's Letters — Volume 6 (1907-1910)*, the span containing "The Death of Jean" | Mark Twain | [3198](https://www.gutenberg.org/ebooks/3198) |
+| `martineau_sick_room.txt` | *Life in the Sick-Room: Essays by an Invalid*, 2nd ed. (1844) | Harriet Martineau | [74254](https://www.gutenberg.org/ebooks/74254) |
 
-The Twain file is the excerpt from the all-caps heading `THE DEATH OF JEAN` to the
-end matter; the Martineau file is the full text. Project Gutenberg header and footer
-are stripped at read time by `clean_text()` in `src/profiles.py`, not in the files.
+After cleaning: Twain 11,940 words / 561 sentences, Martineau 48,269 words / 1,393
+sentences. The sha256 of each file is recorded in `results/run1/profiles.json`.
 
-## A confound this repository does not resolve
-
-These two texts differ in author **and** in subject: a father on his daughter's
-death, and a chronically ill woman on her sickroom. The experiment's claim is
-therefore about two *deposited profiles* producing distinguishable output — not
-about an author's identity being transmitted. Fixing that needs two texts by the
-same author on different subjects, and two authors on the same subject.
-
-## Why not their real autobiographies
-
-Both wrote one, and using those would have matched the genre properly. Twain's is on
-Project Gutenberg as clean text ([19987](https://www.gutenberg.org/cache/epub/19987/pg19987.txt));
-Martineau's 1877 *Autobiography* is not, and the only full text available is an OCR
-scan with visible errors in its first line (archive.org
-`harrietmartineau01martuoft`). Pairing clean text against OCR would have introduced
-a text-quality confound worse than the subject one, so the idea was dropped.
+The Martineau file opens and closes on the publisher's book catalogue, which is 40 of its
+1,393 sentences. Removing them moves her profile by 0.0082 — about a third of the
+instrument's own noise, and it widens the gap between the two authors from 0.3166 to
+0.3224. Measured in `results/run1/front_matter_check.json`.

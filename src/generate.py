@@ -1,29 +1,16 @@
-"""Step 3 — generate the responses. Five arms, one API call each, nothing shared.
+"""Step 3 — generate the responses. Five arms, one request each.
 
-| arm                  | the eight numbers it gets                               |
-|----------------------|---------------------------------------------------------|
-| `twain`              | Twain's profile                                         |
-| `martineau`          | Martineau's profile                                     |
-| `twain_shuffled`     | Twain's values, moved to other channels (one seeded perm) |
-| `martineau_shuffled` | Martineau's values, the SAME permutation                 |
-| `uniform`            | 0.50 everywhere — an identical prompt, the floor         |
+| arm                  | the eight numbers it gets                                 |
+|----------------------|-----------------------------------------------------------|
+| `twain`              | Twain's profile                                           |
+| `martineau`          | Martineau's profile                                       |
+| `twain_shuffled`     | Twain's values, moved to other channels (seeded)          |
+| `martineau_shuffled` | Martineau's values, the same permutation                  |
+| `uniform`            | 0.50 everywhere — an identical prompt, the floor          |
 
-Everything else is byte-identical across arms: same constitution, same junction
-legend, same six questions, same model, same temperature, same word limit.
-
-Two design points that are easy to get wrong:
-
-* One HTTP request per response. The original 2026 run did the same. If you
-  generate them inside one agent conversation instead, response 200 is conditioned
-  on the previous 199 and the classifier downstream is measuring the conversation,
-  not the prompt.
-
-* An agent harness (Claude Code and friends) prepends thousands of tokens of its own
-  system prompt. The independent variable here IS the system prompt, so that would
-  measure whether eight numbers survive a harness. They do not: a single override
-  sentence collapses this effect elsewhere in the project.
-
-Resumable: a row already present in the output file is not requested again.
+Everything else is byte-identical across arms. One HTTP request per response, so no
+response is conditioned on the previous ones. Resumable: a row already in the output
+file is not requested again.
 """
 
 from __future__ import annotations
@@ -46,11 +33,8 @@ from prompt import QUESTIONS, TUBE_IDS, build_system_prompt  # noqa: E402
 
 API_URL = "https://api.anthropic.com/v1/messages"
 
-# claude-sonnet-5 rejects `temperature` ("deprecated for this model", HTTP 400) and
-# the sampling temperature is part of this design, so the most recent Sonnet that
-# still accepts it is used. The July 2026 Sonnet is retired, which is why the number
-# this repo produces is NOT comparable to that run's 82.5% — it has its own floor,
-# measured by the `uniform` arm in the same run.
+# The most recent Sonnet that still accepts `temperature`, which is part of this
+# design. Newer ones reject it with HTTP 400.
 MODEL = "claude-sonnet-4-6"
 TEMPERATURE = 0.8
 MAX_TOKENS = 300
